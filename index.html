@@ -1,5 +1,5 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SISTEM KEAMANAN REGU (B)</title><meta name="claude:search" content="Beranda SISTEM KEAMANAN REGU (B) PT. Delta Force Indonesia, penempatan PT. Sentra Usahatama Jaya, berisi daftar nama dan jabatan anggota regu, dengan pencarian dan saringan jabatan, serta struktur organisasi, absensi, jadwal shift, dan daftar pos jaga.">
+<title>SISTEM KEAMANAN REGU (B)</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#eef0f2;--card:#fff;--ink:#17191d;--mute:#5d636c;--line:#dde0e4;--red:#b5271d;--bar:#1c1f24;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -170,14 +170,13 @@ rekap();pb.addEventListener("click",rekap);pw.addEventListener("input",rekap);pw
 INFO=r=>{const t=new Date().toLocaleDateString("en-CA"),i=hari(t);if(i<0)return"";const f=sif(r,i);let v={};try{v=JSON.parse(localStorage.getItem("pos:"+t))||{}}catch(e){}
 const pos=f=="OFF"?"":(v[A[r][0]]||{}).p||auto(r,i);return`<div class="tg"><span>${SN[f]}</span>${pos?`<span>${esc(pos)}</span>`:""}</div>`};
 draw();m.addEventListener("click",draw);
-const noPdf="PDF belum bisa diunduh di tampilan ini. Buka aplikasi lewat akun claude.ai, lalu coba lagi.";
-pd.onclick=()=>{pm.textContent=noPdf};pp.onclick=()=>{pn.textContent=noPdf};
-(async()=>{const dl=window.claude&&await claude.use("downloads");if(!dl||!window.jspdf)return;
-pp.onclick=async()=>{try{await dl.save({filename:"pos-jaga-regu-b-"+pt.value+".pdf",data:pdfPos().output("blob")});pn.textContent="PDF sudah diunduh. Lampirkan file itu di WhatsApp atau email."}catch(e){pn.textContent="PDF belum tersimpan. Coba klik Unduh PDF lagi."}};
-pd.onclick=async()=>{const d=new jspdf.jsPDF();d.setFontSize(16);d.text("Absensi - SISTEM KEAMANAN REGU (B)",14,18);d.setFontSize(11);d.text("PT. Delta Force Indonesia  |  Penempatan : PT. Sentra Usahatama Jaya",14,25);d.text("Tanggal: "+tg.value.split("-").reverse().join("-"),14,32);
+function unduh(d,nama,info){try{d.save(nama);info.textContent="PDF sudah diunduh. Lampirkan file itu di WhatsApp atau email."}catch(e){info.textContent="PDF belum tersimpan. Coba tekan Unduh PDF lagi."}}
+const siap=info=>window.jspdf||!(info.textContent="PDF belum siap. Periksa koneksi internet, lalu muat ulang halaman.");
+pp.onclick=()=>{if(siap(pn))unduh(pdfPos(),"pos-jaga-regu-b-"+pt.value+".pdf",pn)};
+pd.onclick=()=>{if(!siap(pm))return;const d=new jspdf.jsPDF();d.setFontSize(16);d.text("Absensi - SISTEM KEAMANAN REGU (B)",14,18);d.setFontSize(11);d.text("PT. Delta Force Indonesia  |  Penempatan : PT. Sentra Usahatama Jaya",14,25);d.text("Tanggal: "+tg.value.split("-").reverse().join("-"),14,32);
 let y=42;const row=(c,b)=>{d.setFont("helvetica",b?"bold":"normal");[14,26,96,150,196].forEach(x=>d.line(x,y,x,y+9));d.line(14,y,196,y);d.line(14,y+9,196,y+9);[16,28,98,152].forEach((x,i)=>d.text(String(c[i]),x,y+6));y+=9};
 row(["No","Nama","Jabatan","Status"],true);A.forEach((a,i)=>row([i+1,a[0],a[1],H[a[0]]||"Belum diisi"]));
 y+=8;d.text(S.map(x=>x+": "+Object.values(H).filter(v=>v==x).length).join("   "),14,y);
 y+=10;d.setFont("helvetica","bold");d.text("Keterangan:",14,y);d.setFont("helvetica","normal");A.forEach(a=>{const st=H[a[0]];if(!P[st])return;const L=d.splitTextToSize(a[0]+" ("+st+"): "+(K[a[0]]||"-"),180);if(y+L.length*6>280){d.addPage();y=14}y+=7;d.text(L,14,y);y+=(L.length-1)*5});
-try{await dl.save({filename:"absensi-regu-b-"+tg.value+".pdf",data:d.output("blob")});pm.textContent="PDF sudah diunduh. Lampirkan file itu di WhatsApp atau email."}catch(e){pm.textContent="PDF belum tersimpan. Coba klik Unduh PDF lagi."}}})();
+unduh(d,"absensi-regu-b-"+tg.value+".pdf",pm)};
 </script></body></html>
